@@ -4,14 +4,14 @@
 /// A physical phone needs the computer's LAN address instead, passed at build time:
 ///   flutter build apk --debug --dart-define=API_BASE_URL=http://192.168.1.20:5000
 /// or for a run session:
-///   flutter run --dart-define=API_BASE_URL=http://192.168.1.20:5000
+///   flutter run --dart-define=API_BASE_URL=http://192.168
 ///
 /// Do not edit the default below: it is what the emulator uses, and a hard-coded
 /// LAN address stops working as soon as the network changes.
 class ApiConfig {
   static const String baseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://10.0.2.2:5000',
+    defaultValue: 'http://10.17.165.205',
   );
 
   // Kept separately so a Socket.IO deployment can be configured independently.
@@ -19,7 +19,7 @@ class ApiConfig {
   // joins, so the app uses the REST polling endpoints until that is secured.
   static const String socketUrl = String.fromEnvironment(
     'SOCKET_URL',
-    defaultValue: 'http://10.0.2.2:5000',
+    defaultValue: 'http://10.17.165.205',
   );
 
   static const Duration requestTimeout = Duration(seconds: 12);
